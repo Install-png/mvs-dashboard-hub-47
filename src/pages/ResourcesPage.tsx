@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -191,6 +192,7 @@ const ResourcesPage = () => {
         </TabsContent>
 
         <TabsContent value="monitor" className="mt-4">
+          <div className="mb-3 flex justify-end"><Button variant="outline" asChild><Link to="/resources/journal"><History className="h-4 w-4 mr-2" />Журнал направлень і повернень</Link></Button></div>
           <RegionMonitor units={units} resources={resources} isAdmin={isAdmin} />
         </TabsContent>
 
@@ -479,6 +481,7 @@ function RegionHistoryDialog({
           <DialogTitle className="flex items-center gap-2"><History className="h-5 w-5" />Історія ПТО — {region?.name}</DialogTitle>
           <DialogDescription>Усі направлення на технічне обслуговування та повернення.</DialogDescription>
         </DialogHeader>
+        <Button variant="outline" asChild><Link to={`/resources/journal?region=${encodeURIComponent(region?.id ?? "all")}`}><History className="h-4 w-4 mr-2" />Повний журнал області</Link></Button>
         {loading ? (
           <Loader2 className="h-5 w-5 animate-spin mx-auto" />
         ) : logs.length === 0 ? (

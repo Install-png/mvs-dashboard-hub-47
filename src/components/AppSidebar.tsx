@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import {
-  Shield, LayoutDashboard, CalendarDays, FileBarChart, Settings, LogOut, Sun, Moon, Map, Boxes,
+  Shield, LayoutDashboard, CalendarDays, FileBarChart, Settings, LogOut, Sun, Moon, Map, Boxes, History,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,7 @@ const navItemsBase = [
   { key: "nav.dashboard", icon: LayoutDashboard, path: "/dashboard" },
   { key: "nav.situation", icon: Map, path: "/situation-center" },
   { key: "nav.resources", icon: Boxes, path: "/resources", fallback: "Ресурси" },
+  { key: "Журнал ПТО", icon: History, path: "/resources/journal", fallback: "Журнал ПТО" },
   { key: "nav.calendar", icon: CalendarDays, path: "/calendar" },
   { key: "nav.reports", icon: FileBarChart, path: "/reports" },
   { key: "nav.settings", icon: Settings, path: "/settings" },
