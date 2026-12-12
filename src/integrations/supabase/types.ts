@@ -24,6 +24,7 @@ export type Database = {
           service: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted_by?: string | null
@@ -74,6 +75,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -143,6 +145,7 @@ export type Database = {
           incident_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action?: string
           changes?: Json | null
@@ -195,6 +198,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           category?: string | null
@@ -275,6 +279,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           channel?: string
@@ -310,6 +315,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department?: string
@@ -342,6 +348,7 @@ export type Database = {
           rank: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department?: string
@@ -374,6 +381,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data?: Json | null
@@ -410,6 +418,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dispatched_at?: string
@@ -453,6 +462,7 @@ export type Database = {
           to_status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -487,6 +497,7 @@ export type Database = {
           unit_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -532,6 +543,7 @@ export type Database = {
           service: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           created_at?: string
@@ -566,6 +578,7 @@ export type Database = {
           privilege: Database["public"]["Enums"]["app_privilege"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted_by?: string | null
@@ -590,6 +603,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted_by?: string | null
@@ -611,7 +625,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      auto_archive_calendar_events: { Args: never; Returns: undefined }
+      auto_archive_calendar_events: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_privilege: {
         Args: {
           _privilege: Database["public"]["Enums"]["app_privilege"]
